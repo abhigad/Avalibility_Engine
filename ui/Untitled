@@ -1,0 +1,13 @@
+import streamlit as st
+import requests
+
+st.title("Rights Availability Engine")
+
+title = st.text_input("Title", "Friends")
+
+if st.button("Check"):
+    res = requests.get(
+        "http://localhost:8005/availability",
+        params={"title_name": title}
+    ).json()
+    st.write(res)
